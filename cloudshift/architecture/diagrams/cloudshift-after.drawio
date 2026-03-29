@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="CloudShift-After">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="CloudShift — AFTER (Serverless)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#007700;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="560" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Client -->
+        <mxCell id="3" value="🌐 Client / Browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="100" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow Client to API GW -->
+        <mxCell id="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4l" value="HTTPS" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="4">
+          <mxGeometry relative="0.5" as="geometry"/>
+        </mxCell>
+
+        <!-- API Gateway -->
+        <mxCell id="5" value="⚡ Amazon API Gateway&#xa;HTTP Routing + Auth + Throttling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="230" width="360" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows API GW to Lambdas -->
+        <mxCell id="6a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" edge="1" source="5" target="lam1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="6b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="5" target="lam2" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="6c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" edge="1" source="5" target="lam3" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Lambda 1 -->
+        <mxCell id="lam1" value="λ GET /products&#xa;get_products.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="380" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Lambda 2 -->
+        <mxCell id="lam2" value="λ POST /products&#xa;add_product.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="380" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Lambda 3 -->
+        <mxCell id="lam3" value="λ DELETE /products&#xa;delete_product.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="380" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows Lambdas to DynamoDB -->
+        <mxCell id="7a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" source="lam1" target="dynamo" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="7b" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" source="lam2" target="dynamo" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="7c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" source="lam3" target="dynamo" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- DynamoDB -->
+        <mxCell id="dynamo" value="🗄️ Amazon DynamoDB&#xa;Products Table&#xa;Pay-per-request billing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="530" width="240" height="75" as="geometry"/>
+        </mxCell>
+
+        <!-- IAM -->
+        <mxCell id="iam" value="🔐 AWS IAM&#xa;Least-privilege role&#xa;per Lambda function" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="380" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- CloudWatch -->
+        <mxCell id="cw" value="📊 CloudWatch&#xa;Logs + Alarms&#xa;Dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="480" width="180" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Benefits box -->
+        <mxCell id="ben" value="✅ Benefits&#xa;&#xa;• Pay only per invocation&#xa;• Auto-scales per function&#xa;• Zero idle cost&#xa;• IAM security boundaries&#xa;• Full CloudWatch observability" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccffcc;strokeColor=#007700;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="60" y="530" width="240" height="130" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

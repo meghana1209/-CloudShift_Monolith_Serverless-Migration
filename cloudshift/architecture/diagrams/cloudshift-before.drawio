@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="CloudShift-Before">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="2" value="CloudShift — BEFORE (Monolith)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#CC0000;" vertex="1" parent="1">
+          <mxGeometry x="300" y="30" width="500" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Client -->
+        <mxCell id="3" value="🌐 Client / Browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="110" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow Client to Flask -->
+        <mxCell id="4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" source="3" target="5" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="4l" value="HTTP Request" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="4">
+          <mxGeometry relative="0.5" as="geometry"/>
+        </mxCell>
+
+        <!-- Flask EC2 -->
+        <mxCell id="5" value="🖥️ Flask Application&#xa;(EC2 t3.micro)&#xa;Single Instance — Always On" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="240" width="300" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow Flask to MySQL -->
+        <mxCell id="6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;" edge="1" source="5" target="7" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="6l" value="SQL Query" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="6">
+          <mxGeometry relative="0.5" as="geometry"/>
+        </mxCell>
+
+        <!-- MySQL -->
+        <mxCell id="7" value="🗄️ MySQL Database&#xa;(EC2 — Always On)&#xa;Relational Schema" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="400" width="300" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Problems box -->
+        <mxCell id="8" value="⚠️ Problems with this Architecture&#xa;&#xa;• Fixed EC2 cost even at zero traffic&#xa;• Single point of failure&#xa;• Manual deployments&#xa;• Cannot scale individual routes&#xa;• No automated monitoring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#CC0000;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="760" y="240" width="300" height="140" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
